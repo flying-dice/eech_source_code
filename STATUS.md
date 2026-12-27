@@ -1,3 +1,5 @@
+> **Paused 27 December 2026.** Read [the D3 resume instructions](docs/handover/D3-PAUSED.md) first. The November run was interrupted.
+
 # CURRENT — D3 Task49: schema4 candidate-parity P2 corrected in Python; STOP for the SAME reviewer (11 November 2026)
 
 The independent review of the schema4 zero-step candidate (0e174, review 0e61b0da, Root binding 2cdc0dc3) cleared it at finite scope with ONE P2, ENV-PUBLIC-SESSION-SCHEMA4-CANDIDATE-PARITY-1: the Python candidate->selection join omitted latest/prestate/delegated, which the Lua contract joins. Recorded OPEN before the fix (fix-blocker guard actual0, characterize still1). Old-validator RED: 9/9 candidate-only mismatches (3 fields x healthy validate/controller gateway/zero-step validate, selection untouched) accepted, exit1. Fix adds the three joins; GREEN 9/9 refused before any B root/output/child, Python 16 tests exit0, py_compile0; whole field-map parity PARITY (31 fields, 29 joined identically, mode/test_request deliberately unjoined in both).
