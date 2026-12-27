@@ -1,3 +1,5 @@
+> **Paused 27 December 2026.** Read [the D3 resume instructions](docs/handover/D3-PAUSED.md) first. The November run was interrupted.
+
 # Agent operating policy
 
 Canonical shared instructions for the EECH native campaign programme. Read this

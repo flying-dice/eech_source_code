@@ -1,3 +1,5 @@
+> **Paused 27 December 2026.** Read [the D3 resume instructions](docs/handover/D3-PAUSED.md) first. The November run was interrupted.
+
 # Host handover — 25 October 2026
 
 ## Resume point
