@@ -64,7 +64,65 @@ EECH-D2-Build WSL environment uses Docker volumes. Rebuild cold Cargo targets
 as needed with one cache owner, one author and one independent reviewer.
 
 The adjacent snapshot inventory maps disposable source folders to Git commits.
+Six retired linked checkouts are listed in `retired-worktrees.txt` in the C:
+archive directory. Their branches remain in Git. To recover one, run
+`git worktree add <new-directory> <branch>` from the active checkout.
+The C: archive's `retired-worktree-targets.zip` holds their local outputs.
+The two working checkouts share the Git database under eech_source_code.
+Keep that main directory if retaining the local linked checkout.
+
 Recreate a needed tree with `git clone -c core.longpaths=true --no-checkout <repo> <fresh-directory>`
 and `git -C <fresh-directory> checkout --detach <sha>`. Verify full HEAD and
 clean status. Old target-only folders can still contain logs and binaries.
 Use new directories for future builds.
+
+## Recover old evidence
+
+The active run, the November 11 cases and the pre-pause checkpoint stay on disk.
+The local checkpoint and D: mirror both have an adjacent
+`D3-PRE-PAUSE-20261111.json` with the original live observations. Treat those
+observations as historical. Preserve both evidence stores when moving machines.
+
+Each of the following directories holds a private archive of older test runs.
+
+- `D:\EECH-Migration-Evidence\Paused-20261227`
+- `d3-evidence\Paused-20261227` under the workspace, covering both d2-evidence and d3-evidence
+
+Keep `historical-runs.zip`, `verified.sha256`, `archived-runs.txt` and `restore.py`
+together. A [copy of restore.py](restore.py) is tracked here for recovery.
+The ZIP stores each distinct payload by SHA-256 and uses manifest.json
+to map original paths and modification times. The inventory lists retired paths.
+With Python 3.11 or later in the archive directory, run `python restore.py`
+to list runs. Select one listed relative path and use
+`python restore.py --output D:\EECH-Recovered "relative/path/from/list"`.
+Without a path, --output restores the whole archive. Use an empty destination
+and verify the original input manifests before relying on restored evidence.
+Treat restored captures as historical. The original directories remain consumed.
+The original NTFS file IDs, creation times and permissions cannot be inferred
+from a restored copy.
+
+Each store also holds `old-build-outputs.zip` with a SHA-256 in
+`old-build-outputs.sha256`. This standard ZIP holds ignored target files from
+old source copies. Extract only the required files under a fresh destination.
+Paths start at the workspace root on C: and at EECH-Migration-Evidence on D:.
+The source inventory is relative to those same roots. Use the hashes in the
+original evidence to check any binary before reuse. The two archives and
+their private inputs live on this computer. Git holds the instructions and
+source history. Keep the archives private when copying them to another host.
+
+The separate November rotor control draft is on
+`archive/eech-rotor-review-20261101` at `ddbe9b64e`. It is unbuilt and unreviewed.
+Check later environment work before considering reuse. This draft is independent
+of the active collision branch. The dedicated EECH-D2-Build WSL distribution was
+reimported after clearing Cargo build outputs. Verify the Docker environment and
+rebuild any required target on resumption. The old cold build roots are disposable.
+
+## Local archive checksums
+
+Use PowerShell `Get-FileHash -Algorithm SHA256 <path>` before restoring from a relocated store.
+
+- C: `historical-runs.zip`  `43e17ab10e88d055290f35038eeb0ad15b01c8b290c7d2b69ba22db5cc7d8ef7`
+- C: `old-build-outputs.zip`  `e6cc0189bdb09f1189bd8674ff4c18565b9723c03d26af539d8755aab33e9206`
+- C: `retired-worktree-targets.zip`  `82c5ce29eef4087f19f4e266cb4a80314eab60fcbe52863e841b3b642cadf30d`
+- D: `historical-runs.zip`  `83a3a8e0ae13ef9f3f7059662e7ec85f3c2d6f0b76df052e63b7b95cf9f99172`
+- D: `old-build-outputs.zip`  `40aab97db76aaafa13cd44d294850f4a4ec94a1cc68bf4cb388c2bd3ba63f442`
